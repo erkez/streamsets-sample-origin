@@ -7,7 +7,6 @@
   <version>1.0</version>
 
   <properties>
-    <streamsets.version>3.0.0.0</streamsets.version>
     <slf4j.version>1.7.7</slf4j.version>
     <junit.version>4.12</junit.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -17,13 +16,7 @@
     <dependency>
       <groupId>com.streamsets</groupId>
       <artifactId>streamsets-datacollector-api</artifactId>
-      <version>3.0.0.0</version>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
-      <groupId>com.streamsets</groupId>
-      <artifactId>streamsets-datacollector-commonlib</artifactId>
-      <version>3.0.0.0</version>
+      <version>6.4.1</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
@@ -37,11 +30,6 @@
       <artifactId>slf4j-log4j12</artifactId>
       <version>${slf4j.version}</version>
       <scope>provided</scope>
-    </dependency>
-    <dependency>
-      <groupId>com.zendesk</groupId>
-      <artifactId>maxwell</artifactId>
-      <version>1.11.0</version>
     </dependency>
     <dependency>
       <groupId>mysql</groupId>

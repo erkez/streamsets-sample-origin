@@ -1,26 +1,27 @@
 package com.streamsets.pipeline.stage.origin.mysql;
 
 import com.streamsets.pipeline.api.*;
+import com.streamsets.pipeline.api.base.configurablestage.DSource;
 
 @StageDef(
-    version = 1,
-    label = "MySQL Binlog Origin",
-    description = "This origin leverages Maxwell, that is open source project from zendesk, to ingest MySQL binlog data",
-    icon = "mysql.png",
-    execution = ExecutionMode.STANDALONE,
-    recordsByRef = true,
-    resetOffset = true,
-    onlineHelpRefUrl = "http://github.com/sungjuly/streamsets-maxwell"
+        version = 1,
+        label = "MySQL Binlog Origin",
+        description = "This origin leverages Maxwell, that is open source project from zendesk, to ingest MySQL binlog data",
+        icon = "mysql.png",
+        execution = ExecutionMode.STANDALONE,
+        recordsByRef = true,
+        resetOffset = true,
+        onlineHelpRefUrl = "http://github.com/sungjuly/streamsets-maxwell"
 )
 @ConfigGroups(value = Groups.class)
 @GenerateResourceBundle
-public class MySQLBinlogDSource extends MySQLBinlogSource {
+public class MySQLBinlogDSource extends DSource {
 
-  @ConfigDefBean
-  public MySQLBinlogSourceConfig config;
+    @ConfigDefBean
+    public MySQLBinlogSourceConfig config;
 
-  @Override
-  public MySQLBinlogSourceConfig getConfig() {
-    return config;
-  }
+    @Override
+    protected Source createSource() {
+        return new MySQLBinlogSource(config);
+    }
 }
